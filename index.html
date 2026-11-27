@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b2b">
+<title>Esquissé de Noël – 24 jours ensemble</title>
+<style>
+:root{
+  --green:#123b2b; --green2:#1d503b; --matcha:#CFE3B0;
+  --pink:#FFB8CC; --cream:#F4F1E4; --ink:#18392c; --white:#fffdf6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--green);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:750}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{width:min(760px,100%);margin:auto;padding:20px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--matcha);font-weight:800}
+.pill{border:1px solid #ffffff35;border-radius:99px;padding:7px 11px;font-size:.78rem;color:var(--matcha)}
+.hero{text-align:center;padding:22px 10px 24px}
+.snow{font-size:2rem;letter-spacing:.3em;color:var(--pink)}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,8vw,4rem);line-height:1.02;margin:12px 0;color:var(--pink)}
+.subtitle{color:var(--matcha);font-weight:700;font-size:1.02rem}
+.card{background:var(--cream);color:var(--ink);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 40px #0003;margin:14px 0}
+h2{font-family:Georgia,serif;font-size:1.7rem;margin:0 0 12px;color:var(--green)}
+p{line-height:1.55}
+.muted{color:#557064}
+label{display:block;font-weight:750;margin:15px 0 7px}
+input,textarea{width:100%;border:1.5px solid #b8c8b3;border-radius:12px;padding:13px;background:#fffdf8;color:var(--ink);outline-color:#71965f}
+textarea{min-height:100px;resize:vertical}
+.primary{background:var(--pink);color:#54283b}
+.secondary{background:var(--matcha);color:var(--green)}
+.darkbtn{background:var(--green);color:var(--cream)}
+.ghost{background:transparent;color:var(--cream);border:1px solid #ffffff55}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.actions button{flex:1}
+.rules{display:grid;gap:12px;margin:18px 0}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#54283b;font-weight:900}
+.small{font-size:.88rem}
+.hidden{display:none!important}
+.player-list{display:grid;gap:10px}
+.player-row{display:flex;gap:10px;align-items:center}
+.player-row input{margin:0}
+.stepbar{height:7px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:12px 0 20px}
+.stepbar span{display:block;height:100%;background:var(--pink);width:0;transition:width .2s}
+.turn-label{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:#63816a;font-weight:850}
+.prompt{background:#e5edd9;border-left:5px solid #9bbd7b;border-radius:12px;padding:14px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.canvas-wrap{background:white;border:2px dashed #9bbd7b;border-radius:14px;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;height:280px;touch-action:none;cursor:crosshair}
+.canvas-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.canvas-tools button{padding:9px 12px}
+.canvas-tools input{width:52px;padding:5px}
+.chain{border:1px solid #c9d6c1;border-radius:16px;padding:15px;margin:14px 0}
+.chain h3{margin:0 0 10px;color:var(--green)}
+.chain-step{padding:10px 0;border-top:1px solid #dce5d5}
+.chain-step img{max-width:100%;border:1px solid #d4dfce;border-radius:10px;margin-top:6px}
+footer{text-align:center;color:#b9d1a6;font-size:.78rem;margin:24px 0 0}
+.notice{background:#fff1f5;border:1px solid #f5bfd0;border-radius:12px;padding:12px;color:#65374a;font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><div class="brand">✦ 24 jours ensemble</div><div class="pill">Jeu de Noël</div></div>
+  <section id="intro">
+    <div class="hero">
+      <div class="snow">✳ ❄ ✳</div>
+      <h1>Esquissé<br>de Noël</h1>
+      <div class="subtitle">Le jeu des dessins et des phrases qui se transforment</div>
+      <p>Une phrase devient un dessin, le dessin devient une nouvelle phrase… et ainsi de suite !</p>
+    </div>
+    <div class="card">
+      <h2>Comment jouer ?</h2>
+      <div class="rules">
+        <div class="rule"><span class="num">1</span><div>Chaque joueur invente une phrase secrète de départ.</div></div>
+        <div class="rule"><span class="num">2</span><div>Le joueur suivant dessine ce qu’il a compris.</div></div>
+        <div class="rule"><span class="num">3</span><div>Le joueur d’après écrit une phrase à partir du dessin.</div></div>
+        <div class="rule"><span class="num">4</span><div>On alterne dessin et phrase, en faisant tourner les chaînes entre les joueurs.</div></div>
+        <div class="rule"><span class="num">5</span><div>À la fin, découvrez comment chaque phrase et chaque dessin ont évolué !</div></div>
+      </div>
+      <div class="notice">🔒 Chacun ne voit que l’élément qu’il doit interpréter. Gardez les surprises jusqu’à la révélation finale !</div>
+      <div class="actions"><button class="primary" onclick="showSetup()">C’est parti !</button></div>
+    </div>
+  </section>
+
+  <section id="setup" class="hidden">
+    <div class="card">
+      <h2>Qui joue aujourd’hui ?</h2>
+      <p class="muted">Choisissez de 3 à 8 joueurs et indiquez leurs prénoms.</p>
+      <label for="count">Nombre de joueurs</label>
+      <select id="count" onchange="renderNames()" style="width:100%;padding:13px;border-radius:12px;border:1px solid #b8c8b3;background:#fffdf8;color:#18392c;font:inherit">
+        <option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+      </select>
+      <div id="names" class="player-list"></div>
+      <div class="actions"><button class="ghost" onclick="go('intro')">Retour</button><button class="primary" onclick="begin()">Continuer</button></div>
+    </div>
+  </section>
+
+  <section id="play" class="hidden">
+    <div class="stepbar"><span id="progress"></span></div>
+    <div class="card">
+      <div class="turn-label" id="phaseLabel">À toi de jouer</div>
+      <h2 id="turnTitle">Passe le téléphone</h2>
+      <p id="turnHelp" class="muted"></p>
+      <div id="handoff" class="hidden">
+        <div class="prompt">📱 Passe le téléphone à <strong id="nextPlayer"></strong>, puis appuie sur « Je suis prêt·e ».</div>
+        <div class="actions"><button class="primary" onclick="revealTask()">Je suis prêt·e</button></div>
+      </div>
+      <div id="task" class="hidden">
+        <div id="previous" class="prompt hidden"></div>
+        <div id="writeArea" class="hidden">
+          <label for="phrase">Écris la phrase que t’inspire cet élément</label>
+          <textarea id="phrase" maxlength="180" placeholder="Ta phrase…"></textarea>
+        </div>
+        <div id="drawArea" class="hidden">
+          <p class="small muted">Dessine ce que tu comprends. Pas besoin d’être un artiste !</p>
+          <div class="canvas-wrap"><canvas id="board" width="900" height="560"></canvas></div>
+          <div class="canvas-tools">
+            <button class="secondary" onclick="clearBoard()">Effacer</button>
+            <label style="margin:0">Trait <input id="penSize" type="range" min="2" max="18" value="6"></label>
+          </div>
+        </div>
+        <div class="actions"><button class="primary" id="submitBtn" onclick="submitTask()">Valider et passer</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="done" class="hidden">
+    <div class="hero"><div class="snow">✳ 🎄 ✳</div><h1>Place à la<br>révélation !</h1><p>Voici comment vos chaînes ont évolué…</p></div>
+    <div class="card">
+      <h2>Les chaînes complètes</h2>
+      <div id="results"></div>
+      <div class="actions"><button class="secondary" onclick="location.reload()">Nouvelle partie</button><button class="darkbtn" onclick="window.print()">Imprimer</button></div>
+    </div>
+  </section>
+  <footer>La magie de Noël ne coûte rien ✨</footer>
+</main>
+<script>
+let players=[], chains=[], tasks=[], taskIndex=0, currentTask=null, drawing=false, ctx=null;
+const $=id=>document.getElementById(id);
+function go(id){['intro','setup','play','done'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function showSetup(){go('setup');renderNames()}
+function renderNames(){
+ const n=+$('count').value, old=[...document.querySelectorAll('#names input')].map(x=>x.value);
+ $('names').innerHTML='';
+ for(let i=0;i<n;i++){
+  const row=document.createElement('div');row.className='player-row';
+  const inp=document.createElement('input');inp.placeholder='Prénom du joueur '+(i+1);inp.value=old[i]||'';inp.maxLength=24;inp.setAttribute('aria-label','Prénom du joueur '+(i+1));
+  row.append(inp);$('names').append(row);
+ }
+}
+function begin(){
+ players=[...document.querySelectorAll('#names input')].map((x,i)=>x.value.trim()||'Joueur '+(i+1));
+ const n=players.length;
+ chains=players.map((name,i)=>({owner:i,items:[]}));
+ // Chaque joueur écrit sa phrase de départ, à l'abri des regards des autres.
+ tasks=players.map((name,i)=>({chain:i,player:i,type:'start'}));
+ // Pour chaque chaîne, les autres joueurs interviennent dans l'ordre circulaire :
+ // phrase de départ -> dessin -> phrase -> dessin... (n-1 contributions).
+ for(let step=1;step<n;step++){
+  for(let c=0;c<n;c++){
+   tasks.push({chain:c,player:(c+step)%n,type:step%2===1?'draw':'text'});
+  }
+ }
+ taskIndex=0;go('play');showHandoff();
+}
+function showHandoff(){
+ if(taskIndex>=tasks.length){revealAll();return}
+ currentTask=tasks[taskIndex];
+ $('task').classList.add('hidden');$('handoff').classList.remove('hidden');
+ $('turnTitle').textContent='Passe le téléphone';
+ $('phaseLabel').textContent='Étape '+(taskIndex+1)+' / '+tasks.length;
+ $('turnHelp').textContent='Seul·e la personne indiquée doit regarder l’écran.';
+ $('nextPlayer').textContent=players[currentTask.player];
+ $('progress').style.width=(taskIndex/tasks.length*100)+'%';
+}
+function revealTask(){
+ $('handoff').classList.add('hidden');$('task').classList.remove('hidden');
+ const chain=chains[currentTask.chain], last=chain.items[chain.items.length-1];
+ $('turnTitle').textContent=currentTask.type==='start'?'Invente la phrase de départ':currentTask.type==='draw'?'À toi de dessiner !':'À toi d’écrire !';
+ $('phaseLabel').textContent=players[currentTask.player]+' · '+(currentTask.type==='start'?'Phrase secrète':currentTask.type==='draw'?'Dessin':'Nouvelle phrase');
+ $('turnHelp').textContent=currentTask.type==='start'?'Imagine une phrase de Noël amusante. Ne la montre à personne.':currentTask.type==='draw'?'Regarde uniquement l’élément précédent, puis dessine ce que tu comprends.':'Regarde uniquement le dessin précédent, puis écris la phrase qu’il t’inspire.';
+ $('previous').classList.toggle('hidden',!last);
+ $('previous').textContent=last?(last.type==='draw'?'🖼️ Dessin du joueur précédent :':'💬 Phrase du joueur précédent :')+' '+(last.type==='draw'?'':last.value):'';
+ if(last&&last.type==='draw'){$('previous').innerHTML='🖼️ Dessin du joueur précédent :<br><img alt="Dessin précédent" style="max-width:100%;max-height:220px;display:block;margin-top:8px" src="'+last.value+'">';}
+ $('writeArea').classList.toggle('hidden',currentTask.type==='draw');
+ $('drawArea').classList.toggle('hidden',currentTask.type!=='draw');
+ $('phrase').value='';
+ if(currentTask.type==='draw')resetBoard();
+}
+function submitTask(){
+ let item;
+ if(currentTask.type==='draw'){
+  const canvas=$('board');item={type:'draw',value:canvas.toDataURL('image/png'),by:currentTask.player};
+ }else{
+  const value=$('phrase').value.trim();
+  if(!value){alert('Écris une phrase avant de valider 🙂');return}
+  item={type:'text',value,by:currentTask.player};
+ }
+ chains[currentTask.chain].items.push(item);
+ taskIndex++;showHandoff();
+}
+function resetBoard(){
+ const canvas=$('board');ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.strokeStyle='#18392c';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=6;
+}
+function clearBoard(){resetBoard()}
+const board=$('board');
+function point(e){const r=board.getBoundingClientRect();return {x:(e.clientX-r.left)*board.width/r.width,y:(e.clientY-r.top)*board.height/r.height}}
+board.addEventListener('pointerdown',e=>{if($('drawArea').classList.contains('hidden'))return;drawing=true;board.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+0.1,p.y+0.1);ctx.stroke()});
+board.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineWidth=+$('penSize').value;ctx.lineTo(p.x,p.y);ctx.stroke()});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>board.addEventListener(ev,()=>drawing=false));
+function revealAll(){
+ $('progress').style.width='100%';go('done');$('results').innerHTML='';
+ chains.forEach((chain,i)=>{
+  const box=document.createElement('div');box.className='chain';
+  const h=document.createElement('h3');h.textContent='Chaîne '+(i+1)+' · départ de '+players[chain.owner];box.append(h);
+  chain.items.forEach((it,j)=>{
+   const step=document.createElement('div');step.className='chain-step';
+   const label=document.createElement('strong');label.textContent=(j===0?'Phrase de départ':it.type==='draw'?'Dessin':'Phrase')+' · '+players[it.by];
+   step.append(label);
+   if(it.type==='draw'){const img=document.createElement('img');img.src=it.value;img.alt='Dessin de '+players[it.by];step.append(img)}
+   else{const p=document.createElement('p');p.textContent='« '+it.value+' »';step.append(p)}
+   box.append(step);
+  });
+  $('results').append(box);
+ });
+}
+renderNames();
+</script>
+</body>
+</html>
